@@ -1,5 +1,11 @@
 pipeline {
-  agent { label 'docker-agent' }
+  agent {
+      docker {
+          image 'marshel26/my-jenkins-agent:latest'
+          args '-v /var/run/docker.sock:/var/run/docker.sock --group-add 137'
+          label 'docker-agent'
+      }
+  }
 
   environment {
     APP_NAME = 'app'
