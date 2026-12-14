@@ -8,6 +8,8 @@ services:
     depends_on:
       - db
       - phpmyadmin
+    deploy:
+       replicas: 3
   db:
     image: marshel26/mysql
     restart: always
