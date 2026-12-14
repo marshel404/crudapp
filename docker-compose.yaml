@@ -1,0 +1,31 @@
+version: "3.7"
+services:
+  web-server:
+    image: marshel26/crudback
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+      - phpmyadmin
+  db:
+    image: marshel26/mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 'secret'
+      MYSQL_DATABASE: 'lena'
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:5.0.1
+    restart: always
+    environment:
+      PMA_HOST: 'db'
+      PMA_USER: 'root'
+      PMA_PASSWORD: 'secret'
+    ports:
+      - "5000:80"
+volumes:
+  mysql-data:
